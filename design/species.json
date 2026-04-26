@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "species",
+  "records": [
+    {
+      "id": "human",
+      "name": "Human",
+      "stat_modifiers": {
+        "versatility": 1
+      },
+      "trait_ids": [
+        "adaptable",
+        "common"
+      ],
+      "ability_bonuses": {
+        "strength": 1,
+        "dexterity": 1,
+        "constitution": 1,
+        "intelligence": 1,
+        "wisdom": 1,
+        "charisma": 1
+      },
+      "movement_speed_bonus": 0
+    },
+    {
+      "id": "elf",
+      "name": "Elf",
+      "stat_modifiers": {
+        "grace": 2
+      },
+      "trait_ids": [
+        "keen_senses",
+        "fey_ancestry"
+      ],
+      "ability_bonuses": {
+        "dexterity": 2
+      },
+      "movement_speed_bonus": 0
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "stat_modifiers": {
+        "stout": 2
+      },
+      "trait_ids": [
+        "resilient",
+        "stonecunning"
+      ],
+      "ability_bonuses": {
+        "constitution": 2
+      },
+      "movement_speed_bonus": -5
+    }
+  ]
+}

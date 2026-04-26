@@ -1,0 +1,506 @@
+[gd_scene load_steps=45 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/test_world_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/player/third_person_controller.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/ui/mobile_controls.gd" id="4_mobile"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="5_pause"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_drakling.gd" id="6_enemy"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.055, 0.075, 0.055, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_ruin"]
+albedo_color = Color(0.34, 0.34, 0.36, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_gather"]
+albedo_color = Color(0.12, 0.62, 0.22, 1)
+emission_enabled = true
+emission = Color(0.02, 0.22, 0.04, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_portal_frame"]
+albedo_color = Color(0.95, 0.33, 0.08, 1)
+emission_enabled = true
+emission = Color(0.85, 0.12, 0.02, 1)
+emission_energy_multiplier = 0.55
+roughness = 0.52
+
+[sub_resource type="StandardMaterial3D" id="Mat_portal_core"]
+albedo_color = Color(0.05, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.05, 0.85, 1, 1)
+emission_energy_multiplier = 1.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_portal_base"]
+albedo_color = Color(0.14, 0.14, 0.15, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_player_cloth"]
+albedo_color = Color(0.12, 0.22, 0.32, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_player_skin"]
+albedo_color = Color(0.86, 0.66, 0.48, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_player_boot"]
+albedo_color = Color(0.08, 0.055, 0.035, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_path"]
+albedo_color = Color(0.16, 0.13, 0.1, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_marker"]
+albedo_color = Color(0.85, 0.7, 0.35, 1)
+emission_enabled = true
+emission = Color(0.6, 0.35, 0.04, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(34, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape_ground"]
+size = Vector3(34, 1, 34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ruin"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.45
+height = 1.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_gather"]
+size = Vector3(0.8, 1.2, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_portal_pillar"]
+size = Vector3(0.35, 2.4, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_portal_top"]
+size = Vector3(2.6, 0.35, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_portal_core"]
+size = Vector3(1.45, 1.9, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_portal_base"]
+size = Vector3(3.2, 0.08, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_player_torso"]
+size = Vector3(0.65, 0.9, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_player_head"]
+size = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_player_arm"]
+size = Vector3(0.2, 0.75, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_player_leg"]
+size = Vector3(0.22, 0.78, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_path"]
+size = Vector3(3.0, 0.035, 11.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.15, 0.52, 0.18, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.4, 0.4, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_fiber"]
+albedo_color = Color(0.25, 0.7, 0.25, 1)
+emission_enabled = true
+emission = Color(0.02, 0.15, 0.02, 1)
+emission_energy_multiplier = 0.2
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_crystal"]
+albedo_color = Color(0.5, 0.1, 0.8, 1)
+emission_enabled = true
+emission = Color(0.3, 0.05, 0.7, 1)
+emission_energy_multiplier = 0.8
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.25, 0.22, 0.18, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_tree"]
+size = Vector3(0.6, 2.5, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rock"]
+size = Vector3(1.2, 0.8, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plant"]
+size = Vector3(0.5, 0.7, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_crystal"]
+size = Vector3(0.5, 1.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ns"]
+size = Vector3(0.3, 3.0, 34.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ew"]
+size = Vector3(34.0, 3.0, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_ns"]
+size = Vector3(0.3, 3.0, 34.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall_ew"]
+size = Vector3(34.0, 3.0, 0.3)
+
+[node name="TestWorld" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.5, 0, 0.353553, 0.612373, -0.707107, 0.353553, 0.612372, 0.707107, 0, 8, 0)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="WarmFill" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -4)
+light_color = Color(1, 0.58, 0.32, 1)
+light_energy = 0.32
+omni_range = 13.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+material_override = SubResource("Mat_ground")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape_ground")
+
+[node name="PathToPortal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -2.8)
+mesh = SubResource("BoxMesh_path")
+material_override = SubResource("Mat_path")
+
+[node name="Ruins" type="Node3D" parent="."]
+
+[node name="RuinBlockA" type="MeshInstance3D" parent="Ruins"]
+transform = Transform3D(1, 0, 0, 0, 1.05, 0, 0, 0, 1, 5, 1.05, -4)
+mesh = SubResource("BoxMesh_ruin")
+material_override = SubResource("Mat_ruin")
+
+[node name="RuinBlockB" type="MeshInstance3D" parent="Ruins"]
+transform = Transform3D(0.8, 0, 0, 0, 0.55, 0, 0, 0, 0.8, 7, 0.55, -5)
+mesh = SubResource("BoxMesh_ruin")
+material_override = SubResource("Mat_ruin")
+
+[node name="RuinBlockC" type="MeshInstance3D" parent="Ruins"]
+transform = Transform3D(0.55, 0, 0, 0, 1.4, 0, 0, 0, 0.55, -6, 1.4, -5.5)
+mesh = SubResource("BoxMesh_ruin")
+material_override = SubResource("Mat_ruin")
+
+[node name="GatherNode" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.6, 2)
+
+[node name="GatherVisual" type="MeshInstance3D" parent="GatherNode"]
+mesh = SubResource("BoxMesh_gather")
+material_override = SubResource("Mat_gather")
+
+[node name="GatherMarker" type="MeshInstance3D" parent="GatherNode"]
+transform = Transform3D(0.35, 0, 0, 0, 0.05, 0, 0, 0, 0.35, 0, 0.95, 0)
+mesh = SubResource("BoxMesh_ruin")
+material_override = SubResource("Mat_marker")
+
+[node name="BuildSpawnMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.2, 3)
+
+[node name="PlacedBuildPieces" type="Node3D" parent="."]
+
+[node name="DungeonPortal" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="PortalBase" type="MeshInstance3D" parent="DungeonPortal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("BoxMesh_portal_base")
+material_override = SubResource("Mat_portal_base")
+
+[node name="PortalLeftPillar" type="MeshInstance3D" parent="DungeonPortal"]
+transform = Transform3D(1, 0, 0, 0, 1.08, 0, 0, 0, 1, -1.15, 1.25, 0)
+mesh = SubResource("BoxMesh_portal_pillar")
+material_override = SubResource("Mat_portal_frame")
+
+[node name="PortalRightPillar" type="MeshInstance3D" parent="DungeonPortal"]
+transform = Transform3D(1, 0, 0, 0, 1.08, 0, 0, 0, 1, 1.15, 1.25, 0)
+mesh = SubResource("BoxMesh_portal_pillar")
+material_override = SubResource("Mat_portal_frame")
+
+[node name="PortalTop" type="MeshInstance3D" parent="DungeonPortal"]
+transform = Transform3D(1.08, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.48, 0)
+mesh = SubResource("BoxMesh_portal_top")
+material_override = SubResource("Mat_portal_frame")
+
+[node name="PortalCore" type="MeshInstance3D" parent="DungeonPortal"]
+transform = Transform3D(1, 0, 0, 0, 1.08, 0, 0, 0, 1, 0, 1.22, -0.08)
+mesh = SubResource("BoxMesh_portal_core")
+material_override = SubResource("Mat_portal_core")
+
+[node name="PortalGlowLight" type="OmniLight3D" parent="DungeonPortal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.25)
+light_color = Color(0.12, 0.82, 1, 1)
+light_energy = 0.65
+omni_range = 5.5
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+script = ExtResource("2_player")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("BoxMesh_player_torso")
+material_override = SubResource("Mat_player_cloth")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+mesh = SubResource("BoxMesh_player_head")
+material_override = SubResource("Mat_player_skin")
+
+[node name="LeftArmMesh" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.28, 0)
+mesh = SubResource("BoxMesh_player_arm")
+material_override = SubResource("Mat_player_cloth")
+
+[node name="RightArmMesh" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.28, 0)
+mesh = SubResource("BoxMesh_player_arm")
+material_override = SubResource("Mat_player_cloth")
+
+[node name="LeftLegMesh" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.45, 0)
+mesh = SubResource("BoxMesh_player_leg")
+material_override = SubResource("Mat_player_boot")
+
+[node name="RightLegMesh" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.45, 0)
+mesh = SubResource("BoxMesh_player_leg")
+material_override = SubResource("Mat_player_boot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape_player")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+spring_length = 7.0
+rotation_order = 2
+
+[node name="Camera3D" type="Camera3D" parent="Player/SpringArm3D"]
+current = true
+fov = 75.0
+
+[node name="DebugHud" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="DebugHud"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DebugHud/MarginContainer"]
+
+[node name="TitleLabel" type="Label" parent="DebugHud/MarginContainer/VBoxContainer"]
+text = "Character: (loading)"
+
+[node name="InventoryLabel" type="Label" parent="DebugHud/MarginContainer/VBoxContainer"]
+text = "Inventory:"
+
+[node name="PromptLabel" type="Label" parent="DebugHud/MarginContainer/VBoxContainer"]
+text = "Prompt:"
+
+[node name="ResultLabel" type="Label" parent="DebugHud/MarginContainer/VBoxContainer"]
+text = "Last:"
+
+[node name="MobileControls" type="CanvasLayer" parent="."]
+script = ExtResource("4_mobile")
+
+; ---- Resource Areas ----
+
+; Wood area (green tree boxes)
+[node name="WoodTree1" type="Node3D" parent="." groups=["gather_node"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.25, -10)
+
+[node name="WoodTree1_mesh" type="MeshInstance3D" parent="WoodTree1"]
+mesh = SubResource("BoxMesh_tree")
+material_override = SubResource("Mat_wood")
+
+[node name="WoodTree2" type="Node3D" parent="." groups=["gather_node"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.25, -7)
+
+[node name="WoodTree2_mesh" type="MeshInstance3D" parent="WoodTree2"]
+mesh = SubResource("BoxMesh_tree")
+material_override = SubResource("Mat_wood")
+
+[node name="WoodTree3" type="Node3D" parent="." groups=["gather_node"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.25, -12)
+
+[node name="WoodTree3_mesh" type="MeshInstance3D" parent="WoodTree3"]
+mesh = SubResource("BoxMesh_tree")
+material_override = SubResource("Mat_wood")
+
+; Stone area (gray rock boxes)
+[node name="StoneRock1" type="Node3D" parent="." groups=["gather_node"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.4, -10)
+
+[node name="StoneRock1_mesh" type="MeshInstance3D" parent="StoneRock1"]
+mesh = SubResource("BoxMesh_rock")
+material_override = SubResource("Mat_stone")
+
+[node name="StoneRock2" type="Node3D" parent="." groups=["gather_node"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.4, -6)
+
+[node name="StoneRock2_mesh" type="MeshInstance3D" parent="StoneRock2"]
+mesh = SubResource("BoxMesh_rock")
+material_override = SubResource("Mat_stone")
+
+; Fiber area (light green plant boxes)
+[node name="FiberPlant1" type="Node3D" parent="." groups=["gather_node"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.35, 10)
+
+[node name="FiberPlant1_mesh" type="MeshInstance3D" parent="FiberPlant1"]
+mesh = SubResource("BoxMesh_plant")
+material_override = SubResource("Mat_fiber")
+
+[node name="FiberPlant2" type="Node3D" parent="." groups=["gather_node"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.35, 12)
+
+[node name="FiberPlant2_mesh" type="MeshInstance3D" parent="FiberPlant2"]
+mesh = SubResource("BoxMesh_plant")
+material_override = SubResource("Mat_fiber")
+
+; Drak Crystal area (purple glowing crystal boxes)
+[node name="Crystal1" type="Node3D" parent="." groups=["gather_node"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.75, 10)
+
+[node name="Crystal1_mesh" type="MeshInstance3D" parent="Crystal1"]
+mesh = SubResource("BoxMesh_crystal")
+material_override = SubResource("Mat_crystal")
+
+[node name="Crystal2" type="Node3D" parent="." groups=["gather_node"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.75, 7)
+
+[node name="Crystal2_mesh" type="MeshInstance3D" parent="Crystal2"]
+mesh = SubResource("BoxMesh_crystal")
+material_override = SubResource("Mat_crystal")
+
+; ---- Enemy Area ----
+[node name="EnemyDrakling" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.9, -6)
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("6_enemy")
+patrol_points = PackedVector3Array(Vector3(-6, 0, -6), Vector3(-8, 0, -3), Vector3(-4, 0, -1), Vector3(-2, 0, -5))
+
+[node name="EnemyMesh" type="MeshInstance3D" parent="EnemyDrakling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("BoxMesh_rock")
+material_override = SubResource("Mat_wood")
+
+[node name="EnemyHead" type="MeshInstance3D" parent="EnemyDrakling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+mesh = SubResource("BoxMesh_plant")
+material_override = SubResource("Mat_wood")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyDrakling"]
+shape = SubResource("CapsuleShape_player")
+
+; ---- World Boundaries (walls) ----
+[node name="WorldBoundaries" type="Node3D" parent="."]
+
+[node name="WallNorth" type="StaticBody3D" parent="WorldBoundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -17)
+
+[node name="WallNorthMesh" type="MeshInstance3D" parent="WorldBoundaries/WallNorth"]
+mesh = SubResource("BoxMesh_wall_ew")
+material_override = SubResource("Mat_wall")
+
+[node name="WallNorthCollision" type="CollisionShape3D" parent="WorldBoundaries/WallNorth"]
+shape = SubResource("BoxShape_wall_ew")
+
+[node name="WallSouth" type="StaticBody3D" parent="WorldBoundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 17)
+
+[node name="WallSouthMesh" type="MeshInstance3D" parent="WorldBoundaries/WallSouth"]
+mesh = SubResource("BoxMesh_wall_ew")
+material_override = SubResource("Mat_wall")
+
+[node name="WallSouthCollision" type="CollisionShape3D" parent="WorldBoundaries/WallSouth"]
+shape = SubResource("BoxShape_wall_ew")
+
+[node name="WallEast" type="StaticBody3D" parent="WorldBoundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.5, 0)
+
+[node name="WallEastMesh" type="MeshInstance3D" parent="WorldBoundaries/WallEast"]
+mesh = SubResource("BoxMesh_wall_ns")
+material_override = SubResource("Mat_wall")
+
+[node name="WallEastCollision" type="CollisionShape3D" parent="WorldBoundaries/WallEast"]
+shape = SubResource("BoxShape_wall_ns")
+
+[node name="WallWest" type="StaticBody3D" parent="WorldBoundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.5, 0)
+
+[node name="WallWestMesh" type="MeshInstance3D" parent="WorldBoundaries/WallWest"]
+mesh = SubResource("BoxMesh_wall_ns")
+material_override = SubResource("Mat_wall")
+
+[node name="WallWestCollision" type="CollisionShape3D" parent="WorldBoundaries/WallWest"]
+shape = SubResource("BoxShape_wall_ns")
+
+; ---- Pause Menu ----
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("5_pause")
+
+[node name="Panel" type="PanelContainer" parent="PauseMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 300.0
+offset_top = 120.0
+offset_right = -300.0
+offset_bottom = -120.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/Panel"]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PauseMenu/Panel/VBoxContainer"]
+layout_mode = 2
+text = "PAUSED"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+
+[node name="Spacer1" type="Control" parent="PauseMenu/Panel/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 20)
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Resume"
+custom_minimum_size = Vector2(200, 42)
+
+[node name="SaveButton" type="Button" parent="PauseMenu/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Save (F5)"
+custom_minimum_size = Vector2(200, 42)
+
+[node name="LoadButton" type="Button" parent="PauseMenu/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Load (F9)"
+custom_minimum_size = Vector2(200, 42)
+
+[node name="QuitButton" type="Button" parent="PauseMenu/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Quit to Desktop"
+custom_minimum_size = Vector2(200, 42)

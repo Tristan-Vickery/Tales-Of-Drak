@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "subclass",
+  "records": [
+    {
+      "id": "champion",
+      "class_id": "fighter",
+      "name": "Champion",
+      "theme": "straightforward_martial_hero",
+      "bonus_stat_ids": [
+        "strength",
+        "constitution"
+      ],
+      "starter_ability_bonuses": {
+        "strength": 1
+      }
+    },
+    {
+      "id": "fiend_pact",
+      "class_id": "warlock",
+      "name": "Fiend Pact",
+      "theme": "dark_bargain_blasting_magic",
+      "bonus_stat_ids": [
+        "charisma",
+        "constitution"
+      ],
+      "starter_ability_bonuses": {
+        "charisma": 1
+      }
+    },
+    {
+      "id": "evocation",
+      "class_id": "wizard",
+      "name": "Evocation",
+      "theme": "direct_arcane_damage",
+      "bonus_stat_ids": [
+        "intelligence",
+        "wisdom"
+      ],
+      "starter_ability_bonuses": {
+        "intelligence": 1
+      }
+    }
+  ]
+}
