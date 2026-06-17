@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "class",
+  "records": [
+    {
+      "id": "fighter",
+      "name": "Fighter",
+      "role": "martial_frontliner",
+      "primary_stat_ids": [
+        "strength",
+        "constitution"
+      ],
+      "resource_type": "stamina",
+      "starting_weapon_tag_ids": [
+        "sword",
+        "shield",
+        "axe"
+      ],
+      "starter_ability_bonuses": {
+        "strength": 1,
+        "constitution": 1
+      }
+    },
+    {
+      "id": "warlock",
+      "name": "Warlock",
+      "role": "pact_caster",
+      "primary_stat_ids": [
+        "charisma",
+        "constitution"
+      ],
+      "resource_type": "pact_magic",
+      "starting_weapon_tag_ids": [
+        "dagger",
+        "tome"
+      ],
+      "starter_ability_bonuses": {
+        "charisma": 1,
+        "constitution": 1
+      }
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "role": "arcane_caster",
+      "primary_stat_ids": [
+        "intelligence",
+        "wisdom"
+      ],
+      "resource_type": "spell_slots",
+      "starting_weapon_tag_ids": [
+        "staff",
+        "tome"
+      ],
+      "starter_ability_bonuses": {
+        "intelligence": 1,
+        "wisdom": 1
+      }
+    }
+  ]
+}
